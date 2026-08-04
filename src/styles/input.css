@@ -1,0 +1,125 @@
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/vendor/fonts/inter-variable.woff2') format('woff2-variations');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --galeno-navy: #06152d;
+    --galeno-blue: #0e6ba8;
+    --galeno-cyan: #00a6d6;
+    --galeno-gold: #f5c518;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-galeno-500 ring-offset-2;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-galeno-900 text-white shadow-sm hover:-translate-y-px hover:bg-galeno-800;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-white text-galeno-900 hover:border-galeno-500 hover:bg-galeno-100;
+  }
+  .card {
+    @apply rounded-2xl border border-line/80 bg-white p-5 shadow-card;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-muted/70 hover:border-galeno-500 focus:border-galeno-500 focus:outline-none focus:ring-2 focus:ring-galeno-100;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+  .auth-hero {
+    background:
+      radial-gradient(circle at 14% 12%, rgba(0, 166, 214, 0.2), transparent 31%),
+      radial-gradient(circle at 86% 76%, rgba(245, 197, 24, 0.14), transparent 28%),
+      linear-gradient(145deg, #06152d 0%, #081e3a 52%, #0a3158 100%);
+  }
+  .auth-hero::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    opacity: 0.09;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.65) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.65) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(to bottom right, black, transparent 72%);
+  }
+  .auth-student {
+    filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.3));
+    animation: auth-float 6s ease-in-out infinite;
+  }
+  .auth-field-group {
+    @apply relative;
+  }
+  .auth-field-group:focus-within .auth-field-icon {
+    @apply text-galeno-600;
+  }
+  .auth-field-icon {
+    @apply pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-muted transition-colors;
+  }
+  .auth-field {
+    @apply field h-12 rounded-xl pl-12;
+  }
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  }
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+@keyframes auth-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

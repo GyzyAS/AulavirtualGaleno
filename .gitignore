@@ -1,0 +1,17 @@
+node_modules/
+.env
+public/css/
+public/vendor/
+public/uploads/
+storage/
+coverage/
+artifacts/
+test-results/
+playwright-report/
+npm-debug.log*
+.DS_Store
+.idea/
+nbproject/private/
+.runtime/
+.local-postgres/
+.local-postgres-utf8/

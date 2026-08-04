@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: galeno-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-galeno_simula}
+      POSTGRES_USER: ${DB_USER:-galeno}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-galeno_dev_2026}
+      TZ: America/Lima
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - galeno_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-galeno} -d ${DB_NAME:-galeno_simula}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  pgadmin:
+    image: dpage/pgadmin4:9
+    container_name: galeno-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@galeno.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-galeno_pgadmin_2026}
+    ports:
+      - "5050:80"
+    volumes:
+      - galeno_pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  galeno_postgres_data:
+  galeno_pgadmin_data:

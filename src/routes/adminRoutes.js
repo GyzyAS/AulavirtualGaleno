@@ -1,0 +1,56 @@
+import { Router } from 'express';
+import { adminController } from '../controllers/adminController.js';
+import { certificateController } from '../controllers/certificateController.js';
+import { reportController } from '../controllers/reportController.js';
+import { requireAuthentication, requireRole } from '../middlewares/auth.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+
+export const adminRoutes = Router();
+adminRoutes.use(requireAuthentication, requireRole('administrador'));
+adminRoutes.get('/', asyncHandler(adminController.dashboard));
+adminRoutes.get('/alumnos', asyncHandler(adminController.students));
+adminRoutes.get('/alumnos/exportar.xlsx', asyncHandler(reportController.studentsExcel));
+adminRoutes.get('/alumnos/nuevo', asyncHandler(adminController.studentForm));
+adminRoutes.post('/alumnos', asyncHandler(adminController.createStudent));
+adminRoutes.get('/alumnos/:id/editar', asyncHandler(adminController.studentEditForm));
+adminRoutes.get('/alumnos/:id', asyncHandler(adminController.studentDetail));
+adminRoutes.post('/alumnos/:id', asyncHandler(adminController.updateStudent));
+adminRoutes.post('/alumnos/:id/estado', asyncHandler(adminController.changeStudentState));
+adminRoutes.post('/alumnos/:id/restablecer-clave', asyncHandler(adminController.resetStudentPassword));
+adminRoutes.get('/asignaturas', asyncHandler(adminController.academic));
+adminRoutes.get('/temas', asyncHandler(adminController.academic));
+adminRoutes.post('/academico/:entity', asyncHandler(adminController.createAcademic));
+adminRoutes.post('/academico/:entity/:id/estado', asyncHandler(adminController.changeAcademicState));
+adminRoutes.get('/estructura-escolar', asyncHandler(adminController.school));
+adminRoutes.post('/estructura-escolar/:entity', asyncHandler(adminController.createSchool));
+adminRoutes.post(
+  '/estructura-escolar/:entity/:id/estado',
+  asyncHandler(adminController.changeSchoolState)
+);
+adminRoutes.get('/preguntas', asyncHandler(adminController.questions));
+adminRoutes.get('/preguntas/nueva', asyncHandler(adminController.questionForm));
+adminRoutes.post('/preguntas', asyncHandler(adminController.createQuestion));
+adminRoutes.get('/preguntas/:id/editar', asyncHandler(adminController.questionEditForm));
+adminRoutes.post('/preguntas/:id', asyncHandler(adminController.updateQuestion));
+adminRoutes.get('/preguntas/:id', asyncHandler(adminController.questionPreview));
+adminRoutes.post('/preguntas/:id/duplicar', asyncHandler(adminController.duplicateQuestion));
+adminRoutes.post('/preguntas/:id/estado', asyncHandler(adminController.changeQuestionState));
+adminRoutes.get('/plantillas', asyncHandler(adminController.templates));
+adminRoutes.post('/plantillas/:id/duplicar', asyncHandler(adminController.duplicateTemplate));
+adminRoutes.get('/simulacros', asyncHandler(adminController.simulations));
+adminRoutes.get('/simulacros/nuevo', asyncHandler(adminController.simulationForm));
+adminRoutes.post('/simulacros', asyncHandler(adminController.createSimulation));
+adminRoutes.get('/simulacros/:id', asyncHandler(adminController.simulationDetail));
+adminRoutes.post('/simulacros/:id/estado', asyncHandler(adminController.changeSimulationState));
+adminRoutes.get('/resultados', asyncHandler(adminController.results));
+adminRoutes.get('/resultados/:id', asyncHandler(adminController.resultDetail));
+adminRoutes.get('/riesgo', asyncHandler(adminController.risk));
+adminRoutes.get('/reportes', asyncHandler(adminController.reports));
+adminRoutes.get('/reportes/resultados.xlsx', asyncHandler(reportController.excel));
+adminRoutes.get('/reportes/resultados.pdf', asyncHandler(reportController.pdf));
+adminRoutes.get('/constancias', asyncHandler(adminController.certificates));
+adminRoutes.post('/constancias/:resultId/emitir', asyncHandler(certificateController.issue));
+adminRoutes.get('/configuracion', asyncHandler(adminController.settings));
+adminRoutes.post('/configuracion', asyncHandler(adminController.updateSettings));
+adminRoutes.post('/configuracion/niveles', asyncHandler(adminController.updatePerformanceLevels));
+adminRoutes.get('/auditoria', asyncHandler(adminController.audit));

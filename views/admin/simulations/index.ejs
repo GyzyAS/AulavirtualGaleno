@@ -1,0 +1,12 @@
+<%- include('../../partials/admin-start', { title }) %>
+<div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-sm text-ink-muted">Planifica, publica y supervisa evaluaciones.</p></div><a class="btn-primary" href="/admin/simulacros/nuevo"><i data-lucide="file-plus-2" class="h-4 w-4" aria-hidden="true"></i>Crear simulacro</a></div>
+<section class="mt-6 grid gap-5 lg:grid-cols-2">
+  <% simulations.forEach(item => { %>
+    <article class="card overflow-hidden !p-0">
+      <div class="h-2 bg-gradient-to-r from-galeno-900 via-galeno-600 to-galeno-500"></div>
+      <div class="p-6"><div class="flex items-start justify-between gap-3"><div><span class="font-mono text-xs font-bold text-galeno-600"><%= item.codigo %></span><h2 class="mt-2 text-lg font-bold text-galeno-950"><%= item.nombre %></h2></div><span class="badge <%= ['publicado','en_desarrollo'].includes(item.estado)?'bg-green-50 text-green-700':'bg-slate-100 text-slate-700' %>"><%= item.estado.replaceAll('_',' ') %></span></div><p class="mt-3 line-clamp-2 text-sm leading-relaxed text-ink-muted"><%= item.descripcion %></p><dl class="mt-5 grid grid-cols-3 gap-3 rounded-xl bg-surface-secondary p-4 text-center"><div><dt class="text-[11px] text-ink-muted">Preguntas</dt><dd class="mt-1 font-bold"><%= item.plantilla.totalPreguntas %></dd></div><div><dt class="text-[11px] text-ink-muted">Duración</dt><dd class="mt-1 font-bold"><%= item.duracionMinutos %> min</dd></div><div><dt class="text-[11px] text-ink-muted">Puntaje</dt><dd class="mt-1 font-bold"><%= formatNumber(item.puntajeMaximo,0) %></dd></div></dl><div class="mt-5 flex flex-wrap gap-2"><a class="btn-secondary flex-1" href="/admin/simulacros/<%= item.publicId %>"><i data-lucide="eye" class="h-4 w-4" aria-hidden="true"></i>Ver detalle</a><a href="/admin/resultados" class="btn-primary flex-1"><i data-lucide="chart-no-axes-combined" class="h-4 w-4" aria-hidden="true"></i>Resultados</a></div></div>
+    </article>
+  <% }); %>
+  <% if(!simulations.length){ %><div class="card py-14 text-center lg:col-span-2"><i data-lucide="clipboard-list" class="mx-auto h-10 w-10 text-ink-muted/40" aria-hidden="true"></i><h2 class="mt-4 font-bold">No hay simulacros</h2><p class="mt-1 text-sm text-ink-muted">Crea el primer simulacro usando una plantilla activa.</p><a href="/admin/simulacros/nuevo" class="btn-primary mt-5">Crear simulacro</a></div><% } %>
+</section>
+<%- include('../../partials/admin-end') %>

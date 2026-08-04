@@ -1,0 +1,14 @@
+<%- include('../partials/head', { title }) %>
+<main id="contenido" class="grid min-h-screen place-items-center bg-surface p-5">
+  <section class="card max-w-xl text-center">
+    <div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-galeno-100 text-galeno-700"><i data-lucide="<%= status === 404 ? 'search-x' : 'triangle-alert' %>" class="h-8 w-8" aria-hidden="true"></i></div>
+    <p class="mt-6 text-sm font-bold text-galeno-600">ERROR <%= status %></p>
+    <h1 class="mt-2 text-2xl font-bold text-galeno-950"><%= title %></h1>
+    <p class="mt-3 text-ink-muted"><%= message %></p>
+    <p class="mt-2 text-xs text-ink-muted">Código: <%= code %></p>
+    <a href="/" class="btn-primary mt-7"><i data-lucide="arrow-left" class="h-4 w-4" aria-hidden="true"></i>Volver al inicio</a>
+    <% if (stack) { %><pre class="mt-6 overflow-auto rounded-xl bg-galeno-950 p-4 text-left text-xs text-white"><%= stack %></pre><% } %>
+  </section>
+</main>
+</body>
+</html>

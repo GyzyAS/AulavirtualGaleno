@@ -1,0 +1,197 @@
+<%- include('../../partials/admin-start', { title }) %>
+<%
+  const stateMeta = {
+    activo: ['Activo', 'bg-emerald-50 text-emerald-700 ring-emerald-600/15'],
+    inactivo: ['Inactivo', 'bg-slate-100 text-slate-600 ring-slate-500/15'],
+    suspendido: ['Suspendido', 'bg-amber-50 text-amber-700 ring-amber-600/15'],
+    egresado: ['Egresado', 'bg-blue-50 text-blue-700 ring-blue-600/15']
+  };
+  const hasFilters = Boolean(filters.search || filters.state);
+%>
+
+<section class="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+  <div class="max-w-2xl">
+    <p class="text-xs font-bold uppercase tracking-[0.16em] text-galeno-600">Directorio institucional</p>
+    <h2 class="mt-2 text-2xl font-extrabold tracking-[-0.025em] text-galeno-950 md:text-3xl">Gestión integral de alumnos</h2>
+    <p class="mt-2 text-sm leading-6 text-ink-muted">Administra identidad, matrícula, acceso y seguimiento académico desde un registro centralizado.</p>
+  </div>
+  <div class="flex flex-col gap-2 sm:flex-row">
+    <a href="/admin/alumnos/exportar.xlsx" class="btn-secondary">
+      <i data-lucide="file-spreadsheet" class="h-4 w-4 text-emerald-700" aria-hidden="true"></i>
+      Exportar XLSX
+    </a>
+    <a href="/admin/alumnos/nuevo" class="btn-primary">
+      <i data-lucide="user-plus" class="h-4 w-4" aria-hidden="true"></i>
+      Registrar alumno
+    </a>
+  </div>
+</section>
+
+<section class="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-4" aria-label="Resumen de alumnos">
+  <article class="rounded-2xl border border-line/80 bg-white p-4 shadow-sm md:p-5">
+    <div class="flex items-start justify-between gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-galeno-100 text-galeno-700"><i data-lucide="users-round" class="h-5 w-5" aria-hidden="true"></i></span>
+      <span class="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Total</span>
+    </div>
+    <p class="mt-4 text-2xl font-extrabold tracking-tight text-galeno-950"><%= summary.total %></p>
+    <p class="mt-1 text-xs text-ink-muted">Alumnos registrados</p>
+  </article>
+  <article class="rounded-2xl border border-line/80 bg-white p-4 shadow-sm md:p-5">
+    <div class="flex items-start justify-between gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-700"><i data-lucide="circle-check-big" class="h-5 w-5" aria-hidden="true"></i></span>
+      <span class="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Vigentes</span>
+    </div>
+    <p class="mt-4 text-2xl font-extrabold tracking-tight text-galeno-950"><%= summary.activo %></p>
+    <p class="mt-1 text-xs text-ink-muted">Con acceso activo</p>
+  </article>
+  <article class="rounded-2xl border border-line/80 bg-white p-4 shadow-sm md:p-5">
+    <div class="flex items-start justify-between gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-amber-50 text-amber-700"><i data-lucide="user-round-minus" class="h-5 w-5" aria-hidden="true"></i></span>
+      <span class="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Atención</span>
+    </div>
+    <p class="mt-4 text-2xl font-extrabold tracking-tight text-galeno-950"><%= summary.inactivo + summary.suspendido %></p>
+    <p class="mt-1 text-xs text-ink-muted">Inactivos o suspendidos</p>
+  </article>
+  <article class="rounded-2xl border border-line/80 bg-white p-4 shadow-sm md:p-5">
+    <div class="flex items-start justify-between gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-blue-700"><i data-lucide="graduation-cap" class="h-5 w-5" aria-hidden="true"></i></span>
+      <span class="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Histórico</span>
+    </div>
+    <p class="mt-4 text-2xl font-extrabold tracking-tight text-galeno-950"><%= summary.egresado %></p>
+    <p class="mt-1 text-xs text-ink-muted">Alumnos egresados</p>
+  </article>
+</section>
+
+<section class="mt-6 overflow-hidden rounded-2xl border border-line/80 bg-white shadow-card">
+  <div class="border-b border-line/80 p-4 md:p-5">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="font-bold text-galeno-950">Directorio de alumnos</h2>
+        <p class="mt-1 text-xs text-ink-muted"><%= total %> <%= total === 1 ? 'registro encontrado' : 'registros encontrados' %></p>
+      </div>
+      <% if (hasFilters) { %>
+        <a href="/admin/alumnos" class="inline-flex min-h-9 items-center gap-2 rounded-lg px-3 text-xs font-semibold text-galeno-700 transition hover:bg-galeno-100">
+          <i data-lucide="rotate-ccw" class="h-4 w-4" aria-hidden="true"></i>
+          Limpiar filtros
+        </a>
+      <% } %>
+    </div>
+    <form class="grid gap-3 lg:grid-cols-[minmax(0,1fr)_190px_auto]" method="get">
+      <div>
+        <label class="sr-only" for="search">Buscar alumno</label>
+        <div class="relative">
+          <i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" aria-hidden="true"></i>
+          <input id="search" name="search" class="field h-11 pl-11" value="<%= filters.search || '' %>" placeholder="Buscar por código, DNI, nombre o apellido">
+        </div>
+      </div>
+      <div>
+        <label class="sr-only" for="state">Filtrar por estado</label>
+        <select id="state" name="state" class="field h-11">
+          <option value="">Todos los estados</option>
+          <% Object.entries(stateMeta).forEach(([value, meta]) => { %>
+            <option value="<%= value %>" <%= filters.state === value ? 'selected' : '' %>><%= meta[0] %></option>
+          <% }); %>
+        </select>
+      </div>
+      <button class="btn-secondary h-11" type="submit">
+        <i data-lucide="list-filter" class="h-4 w-4" aria-hidden="true"></i>
+        Aplicar
+      </button>
+    </form>
+  </div>
+
+  <% if (!students.length) { %>
+    <div class="px-5 py-16 text-center">
+      <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-surface-secondary text-ink-muted"><i data-lucide="users" class="h-7 w-7" aria-hidden="true"></i></span>
+      <h2 class="mt-4 font-bold text-galeno-950">No encontramos alumnos</h2>
+      <p class="mt-1 text-sm text-ink-muted">Ajusta los filtros o registra un nuevo alumno.</p>
+      <a href="/admin/alumnos/nuevo" class="btn-primary mt-5">Registrar alumno</a>
+    </div>
+  <% } else { %>
+    <div class="hidden overflow-x-auto md:block">
+      <table class="w-full min-w-[960px] text-left text-sm">
+        <thead class="bg-surface-secondary/80 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">
+          <tr>
+            <th class="px-5 py-3">Alumno</th>
+            <th class="px-4 py-3">Identificación</th>
+            <th class="px-4 py-3">Matrícula</th>
+            <th class="px-4 py-3">Acceso</th>
+            <th class="px-4 py-3">Estado</th>
+            <th class="px-5 py-3 text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line/80">
+          <% students.forEach(student => { const meta = stateMeta[student.estado] || stateMeta.inactivo; %>
+            <tr class="transition hover:bg-surface/70">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-galeno-100 text-sm font-extrabold text-galeno-800"><%= student.nombres.charAt(0) %><%= student.apellidoPaterno.charAt(0) %></span>
+                  <div class="min-w-0">
+                    <a href="/admin/alumnos/<%= student.publicId %>" class="block max-w-60 truncate font-semibold text-galeno-950 transition hover:text-galeno-600"><%= student.nombres %> <%= student.apellidoPaterno %> <%= student.apellidoMaterno %></a>
+                    <p class="mt-0.5 max-w-60 truncate text-xs text-ink-muted"><%= student.correo %></p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-4"><span class="font-medium text-ink"><%= student.dni %></span><span class="mt-0.5 block text-xs text-ink-muted"><%= student.codigo %></span></td>
+              <td class="px-4 py-4"><span class="font-medium text-ink"><%= student.grado.nombre %></span><span class="mt-0.5 block text-xs text-ink-muted"><%= student.seccion.nombre %></span></td>
+              <td class="px-4 py-4"><span class="font-medium text-ink"><%= student.usuario.usuario %></span><span class="mt-0.5 block text-xs text-ink-muted"><%= student.usuario.ultimoAcceso ? 'Último acceso registrado' : 'Sin primer ingreso' %></span></td>
+              <td class="px-4 py-4"><span class="badge ring-1 ring-inset <%= meta[1] %>"><%= meta[0] %></span></td>
+              <td class="px-5 py-4">
+                <div class="flex items-center justify-end gap-1.5">
+                  <a href="/admin/alumnos/<%= student.publicId %>" class="inline-flex min-h-9 items-center gap-2 rounded-lg border border-line px-3 text-xs font-semibold text-galeno-900 transition hover:border-galeno-500 hover:bg-galeno-100"><i data-lucide="contact-round" class="h-4 w-4" aria-hidden="true"></i>Perfil</a>
+                  <a href="/admin/alumnos/<%= student.publicId %>/editar" class="grid h-9 w-9 place-items-center rounded-lg border border-line text-galeno-800 transition hover:border-galeno-500 hover:bg-galeno-100" aria-label="Editar a <%= student.nombres %>" title="Editar alumno"><i data-lucide="pencil" class="h-4 w-4" aria-hidden="true"></i></a>
+                  <form method="post" action="/admin/alumnos/<%= student.publicId %>/restablecer-clave">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="grid h-9 w-9 place-items-center rounded-lg border border-line text-galeno-800 transition hover:border-galeno-500 hover:bg-galeno-100" type="submit" aria-label="Restablecer contraseña de <%= student.nombres %>" title="Restablecer contraseña"><i data-lucide="key-round" class="h-4 w-4" aria-hidden="true"></i></button>
+                  </form>
+                  <form method="post" action="/admin/alumnos/<%= student.publicId %>/estado">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <input type="hidden" name="state" value="<%= student.estado === 'activo' ? 'inactivo' : 'activo' %>">
+                    <button class="grid h-9 w-9 place-items-center rounded-lg border border-line text-galeno-800 transition hover:border-galeno-500 hover:bg-galeno-100" type="submit" aria-label="<%= student.estado === 'activo' ? 'Desactivar' : 'Reactivar' %> a <%= student.nombres %>" title="<%= student.estado === 'activo' ? 'Desactivar acceso' : 'Reactivar acceso' %>"><i data-lucide="<%= student.estado === 'activo' ? 'user-round-x' : 'user-round-check' %>" class="h-4 w-4" aria-hidden="true"></i></button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid gap-3 p-4 md:hidden">
+      <% students.forEach(student => { const meta = stateMeta[student.estado] || stateMeta.inactivo; %>
+        <article class="rounded-2xl border border-line/80 bg-white p-4 shadow-sm">
+          <div class="flex items-start gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-galeno-100 text-sm font-extrabold text-galeno-800"><%= student.nombres.charAt(0) %><%= student.apellidoPaterno.charAt(0) %></span>
+            <div class="min-w-0 flex-1">
+              <a href="/admin/alumnos/<%= student.publicId %>" class="block truncate font-semibold text-galeno-950"><%= student.nombres %> <%= student.apellidoPaterno %></a>
+              <p class="mt-0.5 truncate text-xs text-ink-muted"><%= student.codigo %> · <%= student.dni %></p>
+            </div>
+            <span class="badge shrink-0 ring-1 ring-inset <%= meta[1] %>"><%= meta[0] %></span>
+          </div>
+          <dl class="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-surface p-3 text-xs">
+            <div><dt class="text-ink-muted">Matrícula</dt><dd class="mt-1 font-semibold text-ink"><%= student.grado.nombre %> · <%= student.seccion.nombre %></dd></div>
+            <div><dt class="text-ink-muted">Usuario</dt><dd class="mt-1 truncate font-semibold text-ink"><%= student.usuario.usuario %></dd></div>
+          </dl>
+          <div class="mt-4 grid grid-cols-[1fr_auto_auto] gap-2">
+            <a class="btn-secondary !min-h-10" href="/admin/alumnos/<%= student.publicId %>"><i data-lucide="contact-round" class="h-4 w-4" aria-hidden="true"></i>Ver perfil</a>
+            <a class="grid h-10 w-10 place-items-center rounded-xl border border-line text-galeno-800" href="/admin/alumnos/<%= student.publicId %>/editar" aria-label="Editar a <%= student.nombres %>"><i data-lucide="pencil" class="h-4 w-4" aria-hidden="true"></i></a>
+            <form method="post" action="/admin/alumnos/<%= student.publicId %>/estado">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="state" value="<%= student.estado === 'activo' ? 'inactivo' : 'activo' %>">
+              <button class="grid h-10 w-10 place-items-center rounded-xl border border-line text-galeno-800" type="submit" aria-label="<%= student.estado === 'activo' ? 'Desactivar' : 'Reactivar' %> a <%= student.nombres %>"><i data-lucide="<%= student.estado === 'activo' ? 'user-round-x' : 'user-round-check' %>" class="h-4 w-4" aria-hidden="true"></i></button>
+            </form>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+
+  <% if (totalPages > 1) { %>
+    <nav class="flex flex-wrap justify-center gap-2 border-t border-line/80 p-5" aria-label="Paginación">
+      <% for (let index = 1; index <= totalPages; index += 1) { %>
+        <a class="grid h-10 w-10 place-items-center rounded-lg text-sm font-semibold <%= index === page ? 'bg-galeno-900 text-white' : 'border border-line bg-white text-galeno-900 hover:bg-galeno-100' %>" href="?page=<%= index %>&search=<%= encodeURIComponent(filters.search || '') %>&state=<%= filters.state || '' %>" <%= index === page ? 'aria-current="page"' : '' %>><%= index %></a>
+      <% } %>
+    </nav>
+  <% } %>
+</section>
+<%- include('../../partials/admin-end') %>

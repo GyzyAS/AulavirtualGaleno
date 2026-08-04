@@ -1,0 +1,28 @@
+<%- include('../partials/student-start', { title }) %>
+<section class="overflow-hidden rounded-3xl bg-galeno-950 text-white shadow-card md:h-[calc(100vh-9rem)] md:min-h-[520px]">
+  <div class="grid h-full md:grid-cols-[.82fr_1.18fr]">
+    <div class="flex flex-col justify-between p-6 md:border-r md:border-white/10 md:p-8">
+      <div><span class="badge bg-white/10 text-gold-400">Panel académico</span><h1 class="mt-5 text-3xl font-bold md:text-4xl">Hola, <%= student.nombres %></h1><p class="mt-3 max-w-md leading-relaxed text-white/75">Desde aquí puedes continuar tu preparación, consultar tus resultados y acceder a cada certificado emitido.</p></div>
+      <div class="mt-8 rounded-2xl border border-white/10 bg-white/[.07] p-5"><p class="text-sm font-semibold text-gold-400">Tu espacio, sin búsquedas</p><p class="mt-2 text-sm leading-relaxed text-white/70">Todos los apartados importantes están disponibles al costado en un solo vistazo.</p><a href="/alumno/simulacros" class="btn mt-5 bg-gold-500 text-galeno-950 hover:bg-gold-400"><i data-lucide="play-circle" class="h-5 w-5" aria-hidden="true"></i>Ir a simulacros</a></div>
+    </div>
+    <div class="bg-white/[.035] p-5 md:flex md:flex-col md:p-7">
+      <p class="mb-3 text-xs font-bold uppercase tracking-[.14em] text-white/55">Accesos rápidos</p>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <% [
+          ['/alumno/simulacros','clipboard-list','Simulacros','Inicia o continúa tu evaluación.','bg-blue-400/15 text-blue-200'],
+          ['/alumno/historial','chart-no-axes-combined','Resultados','Revisa puntajes y recomendaciones.','bg-violet-400/15 text-violet-200'],
+          ['/alumno/constancias','award','Constancias','Visualiza y descarga certificados.','bg-amber-400/15 text-amber-200'],
+          ['/alumno/perfil','user-round','Mi perfil','Consulta y actualiza tus datos.','bg-emerald-400/15 text-emerald-200']
+        ].forEach(([href,icon,label,detail,tone])=>{ %>
+          <a href="<%= href %>" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[.07] p-4 transition hover:bg-white/[.13]"><div class="grid h-11 w-11 shrink-0 place-items-center rounded-xl <%= tone %>"><i data-lucide="<%= icon %>" class="h-5 w-5" aria-hidden="true"></i></div><div class="min-w-0"><h2 class="font-bold"><%= label %></h2><p class="mt-1 text-sm text-white/65"><%= detail %></p></div><i data-lucide="chevron-right" class="ml-auto h-5 w-5 shrink-0 text-white/45 transition group-hover:translate-x-1" aria-hidden="true"></i></a>
+        <% }); %>
+      </div>
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 md:mt-auto">
+        <% [['Realizados',stats.completed],['Promedio',`${formatNumber(stats.average,1)}%`],['Mejor resultado',`${formatNumber(stats.best,1)}%`],['Último resultado',`${formatNumber(stats.latest,1)}%`]].forEach(([label,value])=>{ %>
+          <div class="rounded-2xl bg-white/10 p-3"><p class="text-xs text-white/60"><%= label %></p><p class="mt-2 text-xl font-bold"><%= value %></p></div>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../partials/student-end') %>

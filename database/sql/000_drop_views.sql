@@ -1,0 +1,17 @@
+DROP VIEW IF EXISTS vw_verificacion_constancia CASCADE;
+DROP VIEW IF EXISTS vw_constancias_emitidas CASCADE;
+DROP VIEW IF EXISTS vw_evolucion_alumno CASCADE;
+DROP VIEW IF EXISTS vw_dificultad_observada_preguntas CASCADE;
+DROP VIEW IF EXISTS vw_preguntas_mas_falladas CASCADE;
+DROP VIEW IF EXISTS vw_alumnos_requieren_apoyo CASCADE;
+DROP VIEW IF EXISTS vw_ranking_simulacro CASCADE;
+DROP VIEW IF EXISTS vw_resultados_por_tema CASCADE;
+DROP VIEW IF EXISTS vw_resultados_por_asignatura CASCADE;
+DROP VIEW IF EXISTS vw_resultado_detalle_alumno CASCADE;
+DROP VIEW IF EXISTS vw_resultados_generales CASCADE;
+DROP VIEW IF EXISTS vw_simulacros_disponibles_alumno CASCADE;
+DROP VIEW IF EXISTS vw_simulacros_resumen CASCADE;
+DROP VIEW IF EXISTS vw_dashboard_alumno CASCADE;
+DROP VIEW IF EXISTS vw_dashboard_administrador CASCADE;
+DROP VIEW IF EXISTS vw_alumnos_activos CASCADE;
+DROP VIEW IF EXISTS vw_alumnos_listado CASCADE;

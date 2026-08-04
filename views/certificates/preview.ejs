@@ -1,0 +1,14 @@
+<%- include('../partials/head', { title }) %>
+<main id="contenido" class="min-h-screen bg-surface p-4 md:p-8">
+  <div class="mx-auto max-w-6xl">
+    <header class="mb-5 flex flex-col gap-4 rounded-2xl border border-line bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-3"><div class="grid h-11 w-11 place-items-center rounded-xl bg-galeno-100 text-galeno-700"><i data-lucide="award" class="h-5 w-5" aria-hidden="true"></i></div><div><p class="text-xs font-bold uppercase tracking-wide text-galeno-700">Certificado verificable</p><h1 class="font-bold text-galeno-950">Vista previa del certificado</h1><p class="font-mono text-xs text-ink-muted"><%= certificate.codigo %></p></div></div>
+      <div class="flex flex-wrap gap-2"><a href="<%= backUrl %>" class="btn-secondary"><i data-lucide="arrow-left" class="h-4 w-4" aria-hidden="true"></i>Retroceder</a><a href="/constancias/<%= certificate.codigo %>/descargar" class="btn-primary"><i data-lucide="download" class="h-4 w-4" aria-hidden="true"></i>Descargar PDF</a></div>
+    </header>
+    <section class="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+      <iframe class="h-[calc(100vh-11rem)] min-h-[620px] w-full" title="Vista previa del certificado <%= certificate.codigo %>" src="/constancias/<%= certificate.codigo %>/archivo#view=FitH" loading="eager"></iframe>
+    </section>
+  </div>
+</main>
+</body>
+</html>

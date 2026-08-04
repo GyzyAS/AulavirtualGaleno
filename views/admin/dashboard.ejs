@@ -1,0 +1,58 @@
+<%- include('../partials/admin-start', { title }) %>
+<section class="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+  <div>
+    <p class="text-sm text-ink-muted">Resumen institucional actualizado en tiempo real</p>
+    <h2 class="mt-1 text-2xl font-bold text-galeno-950">Hola, <%= currentUser.name.split(' ')[0] %></h2>
+  </div>
+  <div class="flex gap-2">
+    <a href="/admin/alumnos/nuevo" class="btn-secondary"><i data-lucide="user-plus" class="h-4 w-4" aria-hidden="true"></i>Nuevo alumno</a>
+    <a href="/admin/preguntas/nueva" class="btn-primary"><i data-lucide="file-plus-2" class="h-4 w-4" aria-hidden="true"></i>Nueva pregunta</a>
+  </div>
+</section>
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-5" aria-label="Indicadores principales">
+  <% [
+    ['users','Alumnos activos',kpis.students,'text-galeno-700 bg-galeno-100'],
+    ['clipboard-list','Simulacros activos',kpis.activeSimulations,'text-blue-700 bg-blue-50'],
+    ['circle-check','Evaluaciones',kpis.completed,'text-green-700 bg-green-50'],
+    ['chart-no-axes-combined','Promedio',formatNumber(kpis.average,1)+'%','text-cyan-700 bg-cyan-50'],
+    ['triangle-alert','Requieren apoyo',kpis.atRisk,'text-amber-700 bg-amber-50']
+  ].forEach(([icon,label,value,color]) => { %>
+    <article class="card">
+      <div class="flex items-start justify-between"><span class="grid h-10 w-10 place-items-center rounded-xl <%= color %>"><i data-lucide="<%= icon %>" class="h-5 w-5" aria-hidden="true"></i></span><i data-lucide="ellipsis" class="h-5 w-5 text-ink-muted/50" aria-hidden="true"></i></div>
+      <p class="mt-5 text-2xl font-bold text-galeno-950"><%= value %></p><p class="mt-1 text-xs font-medium text-ink-muted"><%= label %></p>
+    </article>
+  <% }); %>
+</section>
+<section class="mt-6 grid gap-6 xl:grid-cols-[1.35fr_.65fr]">
+  <article class="card min-w-0">
+    <div class="flex items-center justify-between"><div><h3 class="font-bold text-galeno-950">Rendimiento académico</h3><p class="mt-1 text-xs text-ink-muted">Distribución real por nivel</p></div><span class="badge bg-galeno-100 text-galeno-700">Últimos resultados</span></div>
+    <div class="mt-6 h-64"><canvas id="performanceChart" aria-label="Gráfico de rendimiento académico"></canvas></div>
+  </article>
+  <article class="card">
+    <h3 class="font-bold text-galeno-950">Salud del banco</h3>
+    <div class="mt-5 rounded-2xl bg-galeno-950 p-5 text-white">
+      <p class="text-sm text-white/65">Preguntas aprobadas</p><p class="mt-2 text-4xl font-bold"><%= kpis.questions %></p>
+      <div class="mt-5 h-2 overflow-hidden rounded-full bg-white/10"><div class="h-full w-full rounded-full bg-gold-500"></div></div>
+      <p class="mt-3 text-xs text-white/60">La plantilla de demostración cuenta con cobertura completa.</p>
+    </div>
+    <a href="/admin/preguntas" class="btn-secondary mt-5 w-full">Revisar banco</a>
+  </article>
+</section>
+<section class="card mt-6">
+  <div class="flex items-center justify-between"><div><h3 class="font-bold text-galeno-950">Rendimiento por asignatura</h3><p class="mt-1 text-xs text-ink-muted">Promedio acumulado de resultados calificados</p></div><a href="/admin/reportes" class="text-sm font-semibold text-galeno-700">Abrir reportes</a></div>
+  <div class="mt-5 grid gap-x-6 gap-y-4 lg:grid-cols-2">
+    <% subjectPerformance.slice(0,10).forEach(item=>{ %><div><div class="flex justify-between text-sm"><span class="font-medium"><%= item.name %></span><strong><%= formatNumber(item.average,1) %>%</strong></div><div class="mt-2 h-2 overflow-hidden rounded-full bg-surface-secondary"><div class="h-full rounded-full bg-galeno-600 transition-all" style="width:<%= Math.min(100,item.average) %>%"></div></div></div><% }); %>
+    <% if(!subjectPerformance.length){ %><p class="text-sm text-ink-muted">Los indicadores aparecerán después del primer simulacro calificado.</p><% } %>
+  </div>
+</section>
+<section class="card mt-6">
+  <div class="flex items-center justify-between"><div><h3 class="font-bold text-galeno-950">Simulacros recientes</h3><p class="mt-1 text-xs text-ink-muted">Planificación y vigencia</p></div><a href="/admin/simulacros" class="text-sm font-semibold text-galeno-700">Ver todos</a></div>
+  <div class="mt-5 overflow-x-auto">
+    <table class="w-full min-w-[680px] text-left text-sm">
+      <thead class="border-y border-line bg-surface-secondary text-xs uppercase tracking-wide text-ink-muted"><tr><th class="px-4 py-3">Simulacro</th><th class="px-4 py-3">Estado</th><th class="px-4 py-3">Apertura</th><th class="px-4 py-3">Cierre</th><th class="px-4 py-3 text-right">Puntaje</th></tr></thead>
+      <tbody class="divide-y divide-line/70"><% recent.forEach(item => { %><tr class="hover:bg-surface"><td class="px-4 py-4 font-semibold text-galeno-950"><%= item.nombre %><span class="block text-xs font-normal text-ink-muted"><%= item.codigo %></span></td><td class="px-4 py-4"><span class="badge bg-green-50 text-green-700"><%= item.estado.replaceAll('_',' ') %></span></td><td class="px-4 py-4 text-ink-muted"><%= formatDate(item.aperturaEn) %></td><td class="px-4 py-4 text-ink-muted"><%= formatDate(item.cierreEn) %></td><td class="px-4 py-4 text-right font-bold"><%= formatNumber(item.puntajeMaximo,0) %></td></tr><% }); %></tbody>
+    </table>
+  </div>
+</section>
+<script type="application/json" id="dashboardChartData"><%- JSON.stringify(levels).replace(/</g, '\\u003c') %></script>
+<%- include('../partials/admin-end') %>

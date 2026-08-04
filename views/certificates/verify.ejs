@@ -1,0 +1,27 @@
+<%- include('../partials/head', { title }) %>
+<main id="contenido" class="grid min-h-screen place-items-center bg-surface p-5">
+  <section class="card w-full max-w-2xl text-center">
+    <% if (certificate) { const result=certificate.resultado; const student=result.intento.asignacion.alumno; const simulation=result.intento.asignacion.simulacro; %>
+      <div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-green-50 text-green-700"><i data-lucide="badge-check" class="h-8 w-8" aria-hidden="true"></i></div>
+      <p class="mt-5 text-sm font-bold uppercase tracking-wide text-green-700">Constancia verificada</p>
+      <h1 class="mt-2 text-2xl font-bold text-galeno-950">Registro auténtico de GALENO SIMULA</h1>
+      <dl class="mt-7 grid gap-4 rounded-2xl bg-surface-secondary p-5 text-left sm:grid-cols-2">
+        <div><dt class="text-xs uppercase text-ink-muted">Alumno</dt><dd class="mt-1 font-semibold"><%= student.nombres %> <%= student.apellidoPaterno %> <%= student.apellidoMaterno %></dd></div>
+        <div><dt class="text-xs uppercase text-ink-muted">DNI</dt><dd class="mt-1 font-semibold">****<%= student.dni.slice(-4) %></dd></div>
+        <div class="sm:col-span-2"><dt class="text-xs uppercase text-ink-muted">Simulacro</dt><dd class="mt-1 font-semibold"><%= simulation.nombre %></dd></div>
+        <div><dt class="text-xs uppercase text-ink-muted">Resultado</dt><dd class="mt-1 font-semibold"><%= formatNumber(result.porcentaje,1) %>% · <%= result.nivel.replaceAll('_',' ') %></dd></div>
+        <div><dt class="text-xs uppercase text-ink-muted">Emisión</dt><dd class="mt-1 font-semibold"><%= formatDate(certificate.emitidoEn) %></dd></div>
+      </dl>
+      <p class="mt-5 font-mono text-xs text-ink-muted"><%= certificate.codigo %></p>
+      <p class="mt-5 text-xs leading-relaxed text-ink-muted">Documento interno. No constituye certificado de ingreso ni documento oficial de una universidad.</p>
+    <% } else { %>
+      <div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-red-50 text-red-700"><i data-lucide="badge-x" class="h-8 w-8" aria-hidden="true"></i></div>
+      <p class="mt-5 text-sm font-bold uppercase tracking-wide text-red-700">Sin coincidencias</p>
+      <h1 class="mt-2 text-2xl font-bold text-galeno-950">No encontramos esta constancia</h1>
+      <p class="mt-3 text-sm text-ink-muted">Verifica que el código o la dirección sean correctos.</p>
+    <% } %>
+    <a href="/login" class="btn-secondary mt-7">Ir a GALENO SIMULA</a>
+  </section>
+</main>
+</body>
+</html>

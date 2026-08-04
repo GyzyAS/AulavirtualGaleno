@@ -1,0 +1,28 @@
+<%- include('head', { title }) %>
+<div class="min-h-screen pb-20 lg:pb-0">
+  <header class="sticky top-0 z-30 border-b border-line/80 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 py-3 lg:px-8">
+      <a href="/alumno" class="flex items-center gap-3">
+        <img src="/images/brand/galeno-mark.webp" alt="" class="h-11 w-11 rounded-xl object-contain">
+        <span>
+          <strong class="block text-sm tracking-wide text-galeno-950">GALENO SIMULA</strong>
+          <span class="text-xs text-ink-muted">Portal del alumno</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Navegación del alumno">
+        <% [['/alumno','home','Inicio'],['/alumno/simulacros','clipboard-list','Simulacros'],['/alumno/historial','chart-no-axes-combined','Resultados'],['/alumno/constancias','award','Constancias'],['/alumno/perfil','user-round','Perfil']].forEach(([href,icon,label]) => { %>
+          <a href="<%= href %>" class="flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-medium <%= currentPath === href ? 'bg-galeno-100 text-galeno-800' : 'text-ink-muted hover:bg-surface-secondary hover:text-ink' %>">
+            <i data-lucide="<%= icon %>" class="h-4 w-4" aria-hidden="true"></i><%= label %>
+          </a>
+        <% }); %>
+      </nav>
+      <form action="/logout" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="grid h-11 w-11 place-items-center rounded-xl border border-line text-ink-muted" aria-label="Cerrar sesión">
+          <i data-lucide="log-out" class="h-5 w-5" aria-hidden="true"></i>
+        </button>
+      </form>
+    </div>
+  </header>
+  <main id="contenido" class="mx-auto max-w-7xl p-4 md:p-8">
+    <%- include('flash') %>

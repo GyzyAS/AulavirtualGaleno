@@ -1,0 +1,40 @@
+<%- include('../../partials/admin-start', { title }) %>
+<% const fieldValue = (key) => values?.[key] ?? ''; %>
+<form action="<%= formAction %>" method="post" class="space-y-6" data-unsaved-form>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <section class="card">
+    <div class="mb-5">
+      <h2 class="font-bold text-galeno-950">Identificación del alumno</h2>
+      <p class="mt-1 text-sm text-ink-muted">Los campos marcados son obligatorios. DNI, código y usuario deben ser únicos.</p>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div><label class="label" for="codigo">Código institucional *</label><input class="field" id="codigo" name="codigo" value="<%= fieldValue('codigo') %>" required maxlength="50"></div>
+      <div><label class="label" for="dni">DNI peruano *</label><input class="field" id="dni" name="dni" value="<%= fieldValue('dni') %>" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required></div>
+      <div><label class="label" for="usuario">Usuario de acceso *</label><input class="field" id="usuario" name="usuario" value="<%= fieldValue('usuario') %>" autocomplete="username" required maxlength="60"></div>
+      <div><label class="label" for="nombres">Nombres *</label><input class="field" id="nombres" name="nombres" value="<%= fieldValue('nombres') %>" required maxlength="120"></div>
+      <div><label class="label" for="apellidoPaterno">Apellido paterno *</label><input class="field" id="apellidoPaterno" name="apellidoPaterno" value="<%= fieldValue('apellidoPaterno') %>" required maxlength="80"></div>
+      <div><label class="label" for="apellidoMaterno">Apellido materno *</label><input class="field" id="apellidoMaterno" name="apellidoMaterno" value="<%= fieldValue('apellidoMaterno') %>" required maxlength="80"></div>
+      <div><label class="label" for="fechaNacimiento">Fecha de nacimiento *</label><input class="field" id="fechaNacimiento" name="fechaNacimiento" value="<%= fieldValue('fechaNacimiento') %>" type="date" required></div>
+      <div><label class="label" for="correo">Correo *</label><input class="field" id="correo" name="correo" value="<%= fieldValue('correo') %>" type="email" required maxlength="160"></div>
+      <div><label class="label" for="telefono">Teléfono *</label><input class="field" id="telefono" name="telefono" value="<%= fieldValue('telefono') %>" inputmode="tel" required maxlength="20"></div>
+      <div class="md:col-span-2 xl:col-span-3"><label class="label" for="direccion">Dirección</label><input class="field" id="direccion" name="direccion" value="<%= fieldValue('direccion') %>" maxlength="250"></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="mb-5 font-bold text-galeno-950">Matrícula y apoderado</h2>
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div><label class="label" for="gradoId">Grado *</label><select class="field" id="gradoId" name="gradoId" required><option value="">Selecciona</option><% grades.forEach(item=>{ %><option value="<%= item.id %>" <%= String(fieldValue('gradoId')) === String(item.id) ? 'selected' : '' %>><%= item.nombre %></option><% }) %></select></div>
+      <div><label class="label" for="seccionId">Sección *</label><select class="field" id="seccionId" name="seccionId" required><option value="">Selecciona</option><% sections.forEach(item=>{ %><option value="<%= item.id %>" data-grade-id="<%= item.gradoId %>" <%= String(fieldValue('seccionId')) === String(item.id) ? 'selected' : '' %>><%= item.nombre %></option><% }) %></select></div>
+      <div><label class="label" for="periodoId">Periodo *</label><select class="field" id="periodoId" name="periodoId" required><option value="">Selecciona</option><% periods.forEach(item=>{ %><option value="<%= item.id %>" <%= String(fieldValue('periodoId')) === String(item.id) ? 'selected' : '' %>><%= item.nombre %></option><% }) %></select></div>
+      <div><label class="label" for="apoderadoNombre">Nombre del apoderado *</label><input class="field" id="apoderadoNombre" name="apoderadoNombre" value="<%= fieldValue('apoderadoNombre') %>" required maxlength="160"></div>
+      <div><label class="label" for="apoderadoTelefono">Teléfono del apoderado *</label><input class="field" id="apoderadoTelefono" name="apoderadoTelefono" value="<%= fieldValue('apoderadoTelefono') %>" inputmode="tel" required maxlength="20"></div>
+    </div>
+  </section>
+  <% if (mode === 'edit') { %>
+    <div class="rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-sm text-cyan-900">
+      La edición actualiza también la identidad de acceso asociada. La contraseña y el historial de evaluaciones no se modifican.
+    </div>
+  <% } %>
+  <div class="flex justify-end gap-3"><a href="/admin/alumnos" class="btn-secondary">Cancelar</a><button class="btn-primary" type="submit"><i data-lucide="save" class="h-4 w-4" aria-hidden="true"></i><%= submitLabel %></button></div>
+</form>
+<%- include('../../partials/admin-end') %>

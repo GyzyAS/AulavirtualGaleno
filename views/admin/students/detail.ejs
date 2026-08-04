@@ -1,0 +1,31 @@
+<%- include('../../partials/admin-start', { title }) %>
+<div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+  <div class="flex items-center gap-4">
+    <span class="grid h-16 w-16 place-items-center rounded-2xl bg-galeno-900 text-xl font-bold text-white"><%= student.nombres.charAt(0) %><%= student.apellidoPaterno.charAt(0) %></span>
+    <div><p class="font-mono text-xs font-bold text-galeno-600"><%= student.codigo %></p><h2 class="text-2xl font-bold text-galeno-950"><%= student.nombres %> <%= student.apellidoPaterno %> <%= student.apellidoMaterno %></h2><p class="mt-1 text-sm text-ink-muted"><%= student.grado.nombre %> · <%= student.seccion.nombre %> · <%= student.periodo.nombre %></p></div>
+  </div>
+  <div class="flex flex-wrap gap-2"><a href="/admin/alumnos/<%= student.publicId %>/editar" class="btn-secondary"><i data-lucide="pencil" class="h-4 w-4" aria-hidden="true"></i>Editar</a><a href="/admin/alumnos/exportar.xlsx" class="btn-secondary"><i data-lucide="file-spreadsheet" class="h-4 w-4" aria-hidden="true"></i>Exportar</a></div>
+</div>
+
+<section class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <% [['Evaluaciones', stats.completed, 'clipboard-check'], ['Promedio', formatNumber(stats.average, 1) + '%', 'chart-no-axes-combined'], ['Mejor resultado', formatNumber(stats.best, 1) + '%', 'trophy'], ['Último resultado', formatNumber(stats.latest, 1) + '%', 'clock-3']].forEach(([label,value,icon])=>{ %>
+    <article class="card"><i data-lucide="<%= icon %>" class="h-5 w-5 text-galeno-600" aria-hidden="true"></i><p class="mt-4 text-sm text-ink-muted"><%= label %></p><p class="mt-1 text-2xl font-bold text-galeno-950"><%= value %></p></article>
+  <% }); %>
+</section>
+
+<div class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(320px,.7fr)]">
+  <section class="card">
+    <div class="flex items-center justify-between"><div><h2 class="font-bold text-galeno-950">Historial de resultados</h2><p class="mt-1 text-sm text-ink-muted">Evolución cronológica y detalle de cada intento calificado.</p></div><span class="badge bg-galeno-100 text-galeno-700"><%= results.length %> resultados</span></div>
+    <div class="mt-5 space-y-3">
+      <% assignments.forEach(assignment => { assignment.intentos.filter(attempt => attempt.resultado).forEach(attempt => { const result = attempt.resultado; %>
+        <article class="flex flex-col gap-3 rounded-xl border border-line p-4 sm:flex-row sm:items-center sm:justify-between"><div><h3 class="font-semibold"><%= assignment.simulacro.nombre %></h3><p class="mt-1 text-xs text-ink-muted">Intento <%= attempt.numero %> · <%= new Date(result.creado_en).toLocaleDateString('es-PE') %> · <%= result.correctas %> correctas</p></div><div class="flex items-center gap-3"><span class="text-xl font-bold text-galeno-700"><%= formatNumber(result.porcentaje,1) %>%</span><a href="/admin/resultados" class="btn-secondary !min-h-9 !px-3 !py-1.5">Ver resultado</a></div></article>
+      <% }); }); %>
+      <% if (!results.length) { %><div class="py-12 text-center"><i data-lucide="chart-no-axes-combined" class="mx-auto h-10 w-10 text-ink-muted/40" aria-hidden="true"></i><h3 class="mt-3 font-bold">Aún no tiene resultados</h3><p class="mt-1 text-sm text-ink-muted">Los resultados aparecerán al finalizar un simulacro.</p></div><% } %>
+    </div>
+  </section>
+  <div class="space-y-6">
+    <section class="card"><h2 class="font-bold text-galeno-950">Datos de contacto</h2><dl class="mt-5 space-y-3 text-sm"><div><dt class="text-xs text-ink-muted">DNI</dt><dd class="font-semibold"><%= student.dni %></dd></div><div><dt class="text-xs text-ink-muted">Correo</dt><dd class="font-semibold break-all"><%= student.correo %></dd></div><div><dt class="text-xs text-ink-muted">Teléfono</dt><dd class="font-semibold"><%= student.telefono %></dd></div><div><dt class="text-xs text-ink-muted">Apoderado</dt><dd class="font-semibold"><%= student.apoderadoNombre %> · <%= student.apoderadoTelefono %></dd></div><div><dt class="text-xs text-ink-muted">Usuario</dt><dd class="font-semibold"><%= student.usuario.usuario %></dd></div></dl></section>
+    <section class="card"><h2 class="font-bold text-galeno-950">Áreas por reforzar</h2><div class="mt-4 space-y-3"><% subjectPerformance.slice(0,5).forEach(item=>{ %><div><div class="flex justify-between text-sm"><span><%= item.name %></span><strong><%= formatNumber(item.average,1) %>%</strong></div><div class="mt-2 h-2 overflow-hidden rounded-full bg-surface-secondary"><div class="h-full rounded-full bg-galeno-600" style="width:<%= Math.min(100,item.average) %>%"></div></div></div><% }); %><% if(!subjectPerformance.length){ %><p class="text-sm text-ink-muted">Se requiere al menos un resultado para calcular fortalezas y necesidades de reforzamiento.</p><% } %></div></section>
+  </div>
+</div>
+<%- include('../../partials/admin-end') %>

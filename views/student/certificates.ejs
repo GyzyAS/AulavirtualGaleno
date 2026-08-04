@@ -1,0 +1,12 @@
+<%- include('../partials/student-start', { title }) %>
+<div><h1 class="text-2xl font-bold text-galeno-950">Mis constancias</h1><p class="mt-2 text-sm text-ink-muted">Certificados de participación y resultado, verificables mediante código y QR.</p></div>
+<section class="card mt-6">
+  <% if(certificates.length){ %>
+    <div class="grid gap-4 md:grid-cols-2"><% certificates.forEach(item=>{ %>
+      <article class="rounded-2xl border border-line p-5"><span class="badge bg-green-50 text-green-700">Verificable</span><h2 class="mt-4 font-bold"><%= item.resultado.intento.asignacion.simulacro.nombre %></h2><p class="mt-2 font-mono text-xs text-ink-muted"><%= item.codigo %></p><div class="mt-5 grid gap-2 sm:grid-cols-2"><a class="btn-primary" href="/constancias/<%= item.codigo %>/vista-previa"><i data-lucide="eye" class="h-4 w-4" aria-hidden="true"></i>Vista previa</a><a class="btn-secondary" href="/constancias/<%= item.codigo %>/descargar"><i data-lucide="download" class="h-4 w-4" aria-hidden="true"></i>Descargar PDF</a></div></article>
+    <% }); %></div>
+  <% } else { %>
+    <div class="py-16 text-center"><i data-lucide="award" class="mx-auto h-12 w-12 text-ink-muted/40" aria-hidden="true"></i><h2 class="mt-4 font-bold">No tienes constancias emitidas</h2><p class="mt-1 text-sm text-ink-muted">La administración puede emitir una constancia después de validar tu resultado.</p></div>
+  <% } %>
+</section>
+<%- include('../partials/student-end') %>
