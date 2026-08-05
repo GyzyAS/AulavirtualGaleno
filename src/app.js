@@ -62,6 +62,9 @@ app.use(
     crossOriginEmbedderPolicy: false
   })
 );
+app.get('/robots.txt', (_request, response) => {
+  response.type('text/plain').send('User-agent: *\nAllow: /\n');
+});
 app.use(compression());
 app.use(express.urlencoded({ extended: false, limit: '256kb' }));
 app.use(express.json({ limit: '256kb' }));
